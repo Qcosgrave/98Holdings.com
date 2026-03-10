@@ -343,6 +343,236 @@
       font-weight: 500;
     }
 
+    /* ClaimLeak Product Section */
+    .claimleak-section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .cl-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .cl-header .section-desc {
+      max-width: 640px;
+      margin: 0 auto 2rem;
+    }
+
+    .cl-how-it-works {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .cl-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .cl-step::after {
+      content: '\2192';
+      position: absolute;
+      right: -1rem;
+      top: 1.5rem;
+      color: var(--border);
+      font-size: 1.25rem;
+    }
+
+    .cl-step:last-child::after { display: none; }
+
+    .cl-step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 0 auto 0.75rem;
+    }
+
+    .cl-step h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .cl-step p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .cl-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    .cl-feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .cl-feature-icon {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cl-feature h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .cl-feature p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+    }
+
+    .pricing-card.featured {
+      border-color: #38bdf8;
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.1);
+      position: relative;
+    }
+
+    .pricing-popular {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #38bdf8;
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.25rem 0.85rem;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pricing-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .pricing-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .pricing-period {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .pricing-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex: 1;
+    }
+
+    .pricing-features li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pricing-features li::before {
+      content: '\2713';
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .pricing-cta {
+      display: block;
+      text-align: center;
+      padding: 0.75rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .pricing-cta-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .pricing-cta-outline:hover { border-color: var(--text-muted); }
+
+    .pricing-cta-primary {
+      background: #38bdf8;
+      color: #000;
+      border: 1px solid #38bdf8;
+    }
+
+    .pricing-cta-primary:hover { opacity: 0.9; }
+
+    .pricing-note {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .cl-how-it-works { grid-template-columns: repeat(2, 1fr); }
+      .cl-step::after { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
     /* Approach */
     .approach-grid {
       display: grid;
@@ -496,6 +726,7 @@
     <a href="#" class="logo"><span>98</span> Holdings</a>
     <div class="nav-links">
       <a href="#portfolio">Portfolio</a>
+      <a href="#claimleak">ClaimLeak</a>
       <a href="#approach">Approach</a>
       <a href="#sectors">Sectors</a>
       <a href="mailto:info@98holdings.com" class="nav-cta">Get in Touch</a>
@@ -602,6 +833,135 @@
       </div>
 
     </div>
+  </section>
+
+  <section class="claimleak-section" id="claimleak">
+    <div class="cl-header">
+      <div class="section-label">Featured Product</div>
+      <h2 class="section-title">ClaimLeak &mdash; Automated Insurance Supplement Generator</h2>
+      <p class="section-desc">Upload your estimates and get a professional supplement request letter in under 2 minutes. ClaimLeak analyzes insurance and contractor documents to identify missing scope and recover underpaid claims.</p>
+      <a href="https://claimleak.com" target="_blank" class="btn btn-primary" style="background: #38bdf8; color: #000;">Start Free Trial</a>
+    </div>
+
+    <div class="cl-how-it-works">
+      <div class="cl-step">
+        <div class="cl-step-num">1</div>
+        <h4>Upload Estimates</h4>
+        <p>Drop in your insurance carrier estimate and contractor bid. Supports PDF, XLSX, and CSV formats.</p>
+      </div>
+      <div class="cl-step">
+        <div class="cl-step-num">2</div>
+        <h4>Smart Matching</h4>
+        <p>ClaimLeak reads Xactimate codes, contractor terminology, and mixed formats to match line items across documents.</p>
+      </div>
+      <div class="cl-step">
+        <div class="cl-step-num">3</div>
+        <h4>Gap Detection</h4>
+        <p>Identifies missing scope items, pricing discrepancies, and common omissions like tear-off, underlayment, and flashing.</p>
+      </div>
+      <div class="cl-step">
+        <div class="cl-step-num">4</div>
+        <h4>Generate Letter</h4>
+        <p>Produces a professional supplement request letter complete with IRC building code citations and itemized justifications.</p>
+      </div>
+    </div>
+
+    <div class="cl-features">
+      <div class="cl-feature">
+        <div class="cl-feature-icon">&#9889;</div>
+        <h4>2-Minute Turnaround</h4>
+        <p>From upload to finished supplement letter in under two minutes.</p>
+      </div>
+      <div class="cl-feature">
+        <div class="cl-feature-icon">&#128270;</div>
+        <h4>Xactimate Integration</h4>
+        <p>Natively reads Xactimate exports and maps codes to contractor line items.</p>
+      </div>
+      <div class="cl-feature">
+        <div class="cl-feature-icon">&#128220;</div>
+        <h4>Building Code Citations</h4>
+        <p>Auto-generates IRC code references to support every identified gap.</p>
+      </div>
+      <div class="cl-feature">
+        <div class="cl-feature-icon">&#128202;</div>
+        <h4>Scope Detection</h4>
+        <p>Catches common omissions: tear-off, disposal, drip edge, mold remediation, and more.</p>
+      </div>
+      <div class="cl-feature">
+        <div class="cl-feature-icon">&#128196;</div>
+        <h4>Multi-Format Support</h4>
+        <p>Accepts PDF, XLSX, CSV, and plain-text contractor bids in any format.</p>
+      </div>
+      <div class="cl-feature">
+        <div class="cl-feature-icon">&#128274;</div>
+        <h4>Fraud Detection</h4>
+        <p>Flags inconsistencies and suspicious patterns across estimate documents.</p>
+      </div>
+    </div>
+
+    <div class="cl-header">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-desc">Start with a free trial &mdash; 2 claims, no credit card required. Scale as your business grows.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price">
+          <span class="pricing-amount">$99</span>
+          <span class="pricing-period">/month</span>
+        </div>
+        <div class="pricing-desc">For independent adjusters and small contractors getting started.</div>
+        <ul class="pricing-features">
+          <li>10 claims per month</li>
+          <li>PDF &amp; CSV uploads</li>
+          <li>Supplement letter generation</li>
+          <li>IRC building code citations</li>
+          <li>Email support</li>
+        </ul>
+        <a href="https://claimleak.com" target="_blank" class="pricing-cta pricing-cta-outline">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-popular">Most Popular</div>
+        <div class="pricing-name">Pro</div>
+        <div class="pricing-price">
+          <span class="pricing-amount">$299</span>
+          <span class="pricing-period">/month</span>
+        </div>
+        <div class="pricing-desc">For growing teams and high-volume adjusters who need unlimited access.</div>
+        <ul class="pricing-features">
+          <li>Unlimited claims</li>
+          <li>All file formats (PDF, XLSX, CSV)</li>
+          <li>Supplement letter generation</li>
+          <li>IRC building code citations</li>
+          <li>Xactimate code matching</li>
+          <li>Priority support</li>
+        </ul>
+        <a href="https://claimleak.com" target="_blank" class="pricing-cta pricing-cta-primary">Start Free Trial</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-name">Expert</div>
+        <div class="pricing-price">
+          <span class="pricing-amount">$499</span>
+          <span class="pricing-period">/month</span>
+        </div>
+        <div class="pricing-desc">For supplement writing services and enterprise adjusting firms.</div>
+        <ul class="pricing-features">
+          <li>Unlimited claims</li>
+          <li>All file formats</li>
+          <li>Advanced code intelligence</li>
+          <li>Enhanced scope detection</li>
+          <li>Batch processing</li>
+          <li>Dedicated support</li>
+        </ul>
+        <a href="https://claimleak.com" target="_blank" class="pricing-cta pricing-cta-outline">Contact Sales</a>
+      </div>
+    </div>
+
+    <p class="pricing-note">All plans include a free trial with 2 claims. No credit card required to start. Billed by 98 Holdings LLC.</p>
   </section>
 
   <section id="approach">
