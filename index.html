@@ -447,10 +447,25 @@
       gap: 1rem;
     }
 
+    .footer-left { display: flex; flex-direction: column; gap: 0.4rem; }
+
     .footer-copy {
       font-size: 0.8rem;
       color: var(--text-muted);
     }
+
+    .footer-address {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-address a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-address a:hover { color: var(--text); }
 
     .footer-links {
       display: flex;
@@ -662,7 +677,10 @@
 
   <footer>
     <div class="footer-inner">
-      <div class="footer-copy">&copy; 2026 98 Holdings LLC. All rights reserved.</div>
+      <div class="footer-left">
+        <div class="footer-copy">&copy; 2026 98 Holdings LLC. All rights reserved.</div>
+        <div class="footer-address">533 E Girard Ave, Philadelphia, PA 19125 &nbsp;|&nbsp; <a href="tel:+14842417232">(484) 241-7232</a> &nbsp;|&nbsp; <a href="mailto:info@98holdings.com">info@98holdings.com</a></div>
+      </div>
       <div class="footer-links">
         <a href="mailto:info@98holdings.com">Contact</a>
         <a href="#portfolio">Portfolio</a>
