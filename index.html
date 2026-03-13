@@ -1,1053 +1,527 @@
-<!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>98 Holdings | Software Holding Company</title>
-  <meta name="description" content="98 Holdings is a holding company building and acquiring innovative software companies across hospitality, insurance, and emerging technology sectors.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg: #0a0a0b;
-      --surface: #111113;
-      --surface-2: #1a1a1e;
-      --border: #2a2a2e;
-      --text: #f0f0f2;
-      --text-muted: #8a8a94;
-      --accent: #4f7df5;
-      --accent-glow: rgba(79, 125, 245, 0.15);
-      --green: #34d399;
-      --amber: #fbbf24;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Nav */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 1.25rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(10, 10, 11, 0.8);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .logo span { color: var(--accent); }
-
-    .nav-links { display: flex; gap: 2rem; align-items: center; }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-cta {
-      background: var(--accent) !important;
-      color: #fff !important;
-      padding: 0.5rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 600 !important;
-      transition: opacity 0.2s !important;
-    }
-
-    .nav-cta:hover { opacity: 0.9; }
-
-    /* Hero */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 8rem 2rem 6rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -40%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-    }
-
-    .hero-badge .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .hero h1 {
-      font-size: clamp(2.75rem, 6vw, 5rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.1;
-      max-width: 800px;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 .gradient {
-      background: linear-gradient(135deg, var(--accent), #a78bfa, var(--accent));
-      background-size: 200% 200%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 6s ease infinite;
-    }
-
-    @keyframes shimmer {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    .hero p {
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      max-width: 560px;
-      margin-bottom: 2.5rem;
-      line-height: 1.7;
-    }
-
-    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-
-    .btn {
-      padding: 0.85rem 2rem;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
-      font-family: inherit;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover { border-color: var(--text-muted); }
-
-    /* Stats */
-    .stats {
-      display: flex;
-      gap: 4rem;
-      justify-content: center;
-      padding: 4rem 2rem;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .stat { text-align: center; }
-
-    .stat-number {
-      font-size: 2.5rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text);
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-      font-weight: 500;
-    }
-
-    /* Sections */
-    section {
-      padding: 6rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-    }
-
-    .section-desc {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 600px;
-      line-height: 1.7;
-      margin-bottom: 3rem;
-    }
-
-    /* Portfolio */
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .portfolio-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      transition: all 0.3s;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .portfolio-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 40px var(--accent-glow);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 1.25rem;
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    .card-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .tag-active { background: rgba(52, 211, 153, 0.12); color: var(--green); }
-    .tag-building { background: rgba(251, 191, 36, 0.12); color: var(--amber); }
-    .tag-stealth { background: rgba(139, 92, 246, 0.12); color: #a78bfa; }
-
-    .card-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.01em;
-    }
-
-    .card-domain {
-      font-size: 0.8rem;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-      font-weight: 500;
-    }
-
-    .card-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 1.25rem;
-    }
-
-    .card-tags {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .card-tags span {
-      font-size: 0.7rem;
-      padding: 0.25rem 0.6rem;
-      background: var(--surface-2);
-      border-radius: 6px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* ClaimLeak Product Section */
-    .claimleak-section {
-      padding: 6rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      border-top: 1px solid var(--border);
-    }
-
-    .cl-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .cl-header .section-desc {
-      max-width: 640px;
-      margin: 0 auto 2rem;
-    }
-
-    .cl-how-it-works {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 4rem;
-    }
-
-    .cl-step {
-      text-align: center;
-      position: relative;
-    }
-
-    .cl-step::after {
-      content: '\2192';
-      position: absolute;
-      right: -1rem;
-      top: 1.5rem;
-      color: var(--border);
-      font-size: 1.25rem;
-    }
-
-    .cl-step:last-child::after { display: none; }
-
-    .cl-step-num {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(56, 189, 248, 0.12);
-      color: #38bdf8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin: 0 auto 0.75rem;
-    }
-
-    .cl-step h4 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-    }
-
-    .cl-step p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .cl-features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 4rem;
-    }
-
-    .cl-feature {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-
-    .cl-feature-icon {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .cl-feature h4 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-    }
-
-    .cl-feature p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .pricing-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      transition: all 0.3s;
-    }
-
-    .pricing-card.featured {
-      border-color: #38bdf8;
-      box-shadow: 0 0 40px rgba(56, 189, 248, 0.1);
-      position: relative;
-    }
-
-    .pricing-popular {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #38bdf8;
-      color: #000;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.25rem 0.85rem;
-      border-radius: 100px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .pricing-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .pricing-price {
-      display: flex;
-      align-items: baseline;
-      gap: 0.25rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .pricing-amount {
-      font-size: 2.5rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .pricing-period {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .pricing-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .pricing-features {
-      list-style: none;
-      margin-bottom: 2rem;
-      flex: 1;
-    }
-
-    .pricing-features li {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      padding: 0.4rem 0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .pricing-features li::before {
-      content: '\2713';
-      color: var(--green);
-      font-weight: 700;
-      font-size: 0.75rem;
-    }
-
-    .pricing-cta {
-      display: block;
-      text-align: center;
-      padding: 0.75rem;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .pricing-cta-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .pricing-cta-outline:hover { border-color: var(--text-muted); }
-
-    .pricing-cta-primary {
-      background: #38bdf8;
-      color: #000;
-      border: 1px solid #38bdf8;
-    }
-
-    .pricing-cta-primary:hover { opacity: 0.9; }
-
-    .pricing-note {
-      text-align: center;
-      margin-top: 1.5rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    @media (max-width: 768px) {
-      .cl-how-it-works { grid-template-columns: repeat(2, 1fr); }
-      .cl-step::after { display: none; }
-      .pricing-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Approach */
-    .approach-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .approach-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-    }
-
-    .approach-num {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .approach-card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 0.6rem;
-    }
-
-    .approach-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* Sectors */
-    .sectors {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .sector {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      text-align: center;
-      transition: border-color 0.2s;
-    }
-
-    .sector:hover { border-color: var(--text-muted); }
-
-    .sector-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
-
-    .sector h3 {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-    }
-
-    .sector p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    /* CTA */
-    .cta-section {
-      text-align: center;
-      padding: 6rem 2rem 8rem;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .cta-section h2 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-    }
-
-    .cta-section p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-      line-height: 1.7;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 3rem 2rem;
-      text-align: center;
-    }
-
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-left { display: flex; flex-direction: column; gap: 0.4rem; }
-
-    .footer-copy {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .footer-address {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .footer-address a {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .footer-address a:hover { color: var(--text); }
-
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .footer-links a {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover { color: var(--text); }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .stats { flex-direction: column; gap: 2rem; }
-      .nav-links { display: none; }
-      .portfolio-grid { grid-template-columns: 1fr; }
-      .hero { padding: 7rem 1.5rem 4rem; }
-    }
-  </style>
+<title>~*~ 98 Holdings ~*~ Software Holding Company ~*~</title>
+<meta name="description" content="98 Holdings is a holding company building and acquiring innovative software companies across hospitality, insurance, and emerging technology sectors.">
+<meta name="keywords" content="98 holdings, software, holding company, claimleak, tavern buddy, insurance, SaaS, philadelphia">
+<meta name="author" content="98 Holdings LLC">
 </head>
-<body>
 
-  <nav>
-    <a href="#" class="logo"><span>98</span> Holdings</a>
-    <div class="nav-links">
-      <a href="#portfolio">Portfolio</a>
-      <a href="#claimleak">ClaimLeak</a>
-      <a href="#approach">Approach</a>
-      <a href="#sectors">Sectors</a>
-      <a href="mailto:info@98holdings.com" class="nav-cta">Get in Touch</a>
-    </div>
-  </nav>
+<body bgcolor="#000033" text="#00FF00" link="#00CCFF" vlink="#FF66FF" alink="#FFFF00">
 
-  <section class="hero">
-    <div class="hero-badge">
-      <span class="dot"></span>
-      Actively deploying capital
-    </div>
-    <h1>Building the next generation of <span class="gradient">software companies</span></h1>
-    <p>98 Holdings acquires, builds, and scales vertical SaaS companies across high-growth industries. We partner with founders and operators to unlock long-term value.</p>
-    <div class="hero-actions">
-      <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
-      <a href="mailto:info@98holdings.com" class="btn btn-secondary">Partner with Us</a>
-    </div>
-  </section>
+<center>
 
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-number">4+</div>
-      <div class="stat-label">Portfolio Companies</div>
-    </div>
-    <div class="stat">
-      <div class="stat-number">3</div>
-      <div class="stat-label">Industry Verticals</div>
-    </div>
-    <div class="stat">
-      <div class="stat-number">$12M+</div>
-      <div class="stat-label">Capital Deployed</div>
-    </div>
-    <div class="stat">
-      <div class="stat-number">2024</div>
-      <div class="stat-label">Founded</div>
-    </div>
-  </div>
+<!-- ====== TOP BANNER ====== -->
+<table width="780" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td bgcolor="#000066" align="center" style="padding: 8px;">
+<table width="100%" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td align="left"><font face="Courier New" size="1" color="#666699">http://www.98holdings.com</font></td>
+<td align="right"><font face="Courier New" size="1" color="#666699">Last updated: March 2026</font></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
 
-  <section id="portfolio">
-    <div class="section-label">Portfolio</div>
-    <h2 class="section-title">Our Companies</h2>
-    <p class="section-desc">We focus on vertical SaaS businesses with strong unit economics, defensible market positions, and clear paths to scale.</p>
+<br>
 
-    <div class="portfolio-grid">
+<!-- ====== HEADER ====== -->
+<table width="780" border="2" cellpadding="0" cellspacing="0" bordercolor="#3333CC">
+<tr>
+<td bgcolor="#000066" align="center" style="padding: 20px;">
+<font face="Comic Sans MS, Arial" size="7" color="#FFFF00"><b>98 Holdings</b></font>
+<br>
+<font face="Comic Sans MS, Arial" size="2" color="#00FFFF"><i>~ Building the Next Generation of Software Companies ~</i></font>
+<br><br>
+<font face="Courier New" size="1" color="#999999">
+&#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733; &#9733;
+</font>
+</td>
+</tr>
+</table>
 
-      <a href="https://tavernbuddy.com" target="_blank" class="portfolio-card">
-        <div class="card-header">
-          <div class="card-icon" style="background: rgba(251, 146, 60, 0.12); color: #fb923c;">TB</div>
-          <span class="card-tag tag-active">Active</span>
-        </div>
-        <div class="card-title">Tavern Buddy</div>
-        <div class="card-domain">tavernbuddy.com</div>
-        <p class="card-desc">AI-powered analytics and reporting platform for bars and restaurants. Integrates with Square POS to deliver automated weekly performance reports and an intelligent business assistant for operators.</p>
-        <div class="card-tags">
-          <span>Hospitality Tech</span>
-          <span>AI / ML</span>
-          <span>SaaS</span>
-        </div>
-      </a>
+<br>
 
-      <a href="https://claimleak.com" target="_blank" class="portfolio-card">
-        <div class="card-header">
-          <div class="card-icon" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8;">CL</div>
-          <span class="card-tag tag-active">Active</span>
-        </div>
-        <div class="card-title">ClaimLeak</div>
-        <div class="card-domain">claimleak.com</div>
-        <p class="card-desc">Intelligent claims management software for the insurance industry. Streamlines the adjustment workflow with automated document processing, fraud detection, and real-time status tracking.</p>
-        <div class="card-tags">
-          <span>InsurTech</span>
-          <span>Claims Automation</span>
-          <span>SaaS</span>
-        </div>
-      </a>
+<!-- ====== MARQUEE ====== -->
+<table width="780" border="1" cellpadding="4" cellspacing="0" bordercolor="#3333CC">
+<tr>
+<td bgcolor="#000044" align="center">
+<marquee behavior="scroll" direction="left" scrollamount="3">
+<font face="Arial" size="2" color="#FF3333"><b>&gt;&gt;&gt; NOW LIVE: ClaimLeak.com - Automated Insurance Supplement Generator! Try 2 claims FREE! &lt;&lt;&lt; &nbsp;&nbsp;&nbsp; *** 98 Holdings - Acquiring &amp; Building Vertical SaaS Companies *** &nbsp;&nbsp;&nbsp; $$$ Actively seeking companies with $500K-$5M ARR $$$</b></font>
+</marquee>
+</td>
+</tr>
+</table>
 
-      <div class="portfolio-card">
-        <div class="card-header">
-          <div class="card-icon" style="background: rgba(139, 92, 246, 0.12); color: #a78bfa;">NX</div>
-          <span class="card-tag tag-stealth">Stealth</span>
-        </div>
-        <div class="card-title">Project Nexus</div>
-        <div class="card-domain">Coming Soon</div>
-        <p class="card-desc">Next-generation compliance and workflow automation for regulated industries. Currently in private development with select design partners.</p>
-        <div class="card-tags">
-          <span>RegTech</span>
-          <span>Automation</span>
-          <span>Enterprise</span>
-        </div>
-      </div>
+<br>
 
-      <div class="portfolio-card">
-        <div class="card-header">
-          <div class="card-icon" style="background: rgba(52, 211, 153, 0.12); color: #34d399;">AQ</div>
-          <span class="card-tag tag-building">Pipeline</span>
-        </div>
-        <div class="card-title">Active Acquisitions</div>
-        <div class="card-domain">Evaluating Opportunities</div>
-        <p class="card-desc">We're actively seeking vertical SaaS companies with $500K-$5M ARR, strong retention, and operational leverage. If you're a founder considering an exit, let's talk.</p>
-        <div class="card-tags">
-          <span>B2B SaaS</span>
-          <span>$500K-$5M ARR</span>
-          <span>Profitable</span>
-        </div>
-      </div>
+<!-- ====== NAVIGATION ====== -->
+<table width="780" border="1" cellpadding="6" cellspacing="0" bordercolor="#3333CC">
+<tr bgcolor="#000066">
+<td align="center"><font face="Arial" size="2"><a href="#about"><b>[ ABOUT ]</b></a></font></td>
+<td align="center"><font face="Arial" size="2"><a href="#portfolio"><b>[ PORTFOLIO ]</b></a></font></td>
+<td align="center"><font face="Arial" size="2"><a href="#claimleak"><b>[ CLAIMLEAK ]</b></a></font></td>
+<td align="center"><font face="Arial" size="2"><a href="#pricing"><b>[ PRICING ]</b></a></font></td>
+<td align="center"><font face="Arial" size="2"><a href="#approach"><b>[ APPROACH ]</b></a></font></td>
+<td align="center"><font face="Arial" size="2"><a href="#contact"><b>[ CONTACT ]</b></a></font></td>
+</tr>
+</table>
 
-    </div>
-  </section>
+<br>
 
-  <section class="claimleak-section" id="claimleak">
-    <div class="cl-header">
-      <div class="section-label">Featured Product</div>
-      <h2 class="section-title">ClaimLeak &mdash; Automated Insurance Supplement Generator</h2>
-      <p class="section-desc">Upload your estimates and get a professional supplement request letter in under 2 minutes. ClaimLeak analyzes insurance and contractor documents to identify missing scope and recover underpaid claims.</p>
-      <a href="https://claimleak.com" target="_blank" class="btn btn-primary" style="background: #38bdf8; color: #000;">Start Free Trial</a>
-    </div>
+<!-- ====== WELCOME / STATS ====== -->
+<a name="about"></a>
+<table width="780" border="2" cellpadding="15" cellspacing="0" bordercolor="#3333CC">
+<tr>
+<td bgcolor="#000044">
+<center>
+<font face="Comic Sans MS, Arial" size="4" color="#FFFF00"><b>Welcome to 98 Holdings!</b></font>
+<br><br>
+<font face="Arial" size="2" color="#CCCCCC">
+98 Holdings acquires, builds, and scales vertical SaaS companies across high-growth industries.<br>
+We partner with founders and operators to unlock long-term value.
+</font>
+<br><br>
 
-    <div class="cl-how-it-works">
-      <div class="cl-step">
-        <div class="cl-step-num">1</div>
-        <h4>Upload Estimates</h4>
-        <p>Drop in your insurance carrier estimate and contractor bid. Supports PDF, XLSX, and CSV formats.</p>
-      </div>
-      <div class="cl-step">
-        <div class="cl-step-num">2</div>
-        <h4>Smart Matching</h4>
-        <p>ClaimLeak reads Xactimate codes, contractor terminology, and mixed formats to match line items across documents.</p>
-      </div>
-      <div class="cl-step">
-        <div class="cl-step-num">3</div>
-        <h4>Gap Detection</h4>
-        <p>Identifies missing scope items, pricing discrepancies, and common omissions like tear-off, underlayment, and flashing.</p>
-      </div>
-      <div class="cl-step">
-        <div class="cl-step-num">4</div>
-        <h4>Generate Letter</h4>
-        <p>Produces a professional supplement request letter complete with IRC building code citations and itemized justifications.</p>
-      </div>
-    </div>
+<!-- Stats Table -->
+<table border="1" cellpadding="10" cellspacing="0" bordercolor="#333399" bgcolor="#000033">
+<tr bgcolor="#000066">
+<td align="center"><font face="Courier New" size="4" color="#00FF00"><b>4+</b></font><br><font face="Arial" size="1" color="#999999">Portfolio<br>Companies</font></td>
+<td align="center"><font face="Courier New" size="4" color="#00FF00"><b>3</b></font><br><font face="Arial" size="1" color="#999999">Industry<br>Verticals</font></td>
+<td align="center"><font face="Courier New" size="4" color="#00FF00"><b>$12M+</b></font><br><font face="Arial" size="1" color="#999999">Capital<br>Deployed</font></td>
+<td align="center"><font face="Courier New" size="4" color="#00FF00"><b>2024</b></font><br><font face="Arial" size="1" color="#999999">Year<br>Founded</font></td>
+</tr>
+</table>
 
-    <div class="cl-features">
-      <div class="cl-feature">
-        <div class="cl-feature-icon">&#9889;</div>
-        <h4>2-Minute Turnaround</h4>
-        <p>From upload to finished supplement letter in under two minutes.</p>
-      </div>
-      <div class="cl-feature">
-        <div class="cl-feature-icon">&#128270;</div>
-        <h4>Xactimate Integration</h4>
-        <p>Natively reads Xactimate exports and maps codes to contractor line items.</p>
-      </div>
-      <div class="cl-feature">
-        <div class="cl-feature-icon">&#128220;</div>
-        <h4>Building Code Citations</h4>
-        <p>Auto-generates IRC code references to support every identified gap.</p>
-      </div>
-      <div class="cl-feature">
-        <div class="cl-feature-icon">&#128202;</div>
-        <h4>Scope Detection</h4>
-        <p>Catches common omissions: tear-off, disposal, drip edge, mold remediation, and more.</p>
-      </div>
-      <div class="cl-feature">
-        <div class="cl-feature-icon">&#128196;</div>
-        <h4>Multi-Format Support</h4>
-        <p>Accepts PDF, XLSX, CSV, and plain-text contractor bids in any format.</p>
-      </div>
-      <div class="cl-feature">
-        <div class="cl-feature-icon">&#128274;</div>
-        <h4>Fraud Detection</h4>
-        <p>Flags inconsistencies and suspicious patterns across estimate documents.</p>
-      </div>
-    </div>
+<br>
+<font face="Courier New" size="1" color="#666699">- - - - - - - - - - - - - - - - - - - - - - - - - - -</font>
+</center>
+</td>
+</tr>
+</table>
 
-    <div class="cl-header">
-      <div class="section-label">Pricing</div>
-      <h2 class="section-title">Simple, Transparent Pricing</h2>
-      <p class="section-desc">Start with a free trial &mdash; 2 claims, no credit card required. Scale as your business grows.</p>
-    </div>
+<br>
 
-    <div class="pricing-grid">
-      <div class="pricing-card">
-        <div class="pricing-name">Starter</div>
-        <div class="pricing-price">
-          <span class="pricing-amount">$99</span>
-          <span class="pricing-period">/month</span>
-        </div>
-        <div class="pricing-desc">For independent adjusters and small contractors getting started.</div>
-        <ul class="pricing-features">
-          <li>10 claims per month</li>
-          <li>PDF &amp; CSV uploads</li>
-          <li>Supplement letter generation</li>
-          <li>IRC building code citations</li>
-          <li>Email support</li>
-        </ul>
-        <a href="https://claimleak.com" target="_blank" class="pricing-cta pricing-cta-outline">Get Started</a>
-      </div>
+<!-- ====== PORTFOLIO ====== -->
+<a name="portfolio"></a>
+<table width="780" border="2" cellpadding="15" cellspacing="0" bordercolor="#3333CC">
+<tr>
+<td bgcolor="#000044">
+<center>
+<font face="Comic Sans MS, Arial" size="4" color="#00FFFF"><b>~*~ Our Portfolio Companies ~*~</b></font>
+<br>
+<font face="Arial" size="2" color="#999999"><i>We focus on vertical SaaS businesses with strong unit economics</i></font>
+</center>
+<br>
 
-      <div class="pricing-card featured">
-        <div class="pricing-popular">Most Popular</div>
-        <div class="pricing-name">Pro</div>
-        <div class="pricing-price">
-          <span class="pricing-amount">$299</span>
-          <span class="pricing-period">/month</span>
-        </div>
-        <div class="pricing-desc">For growing teams and high-volume adjusters who need unlimited access.</div>
-        <ul class="pricing-features">
-          <li>Unlimited claims</li>
-          <li>All file formats (PDF, XLSX, CSV)</li>
-          <li>Supplement letter generation</li>
-          <li>IRC building code citations</li>
-          <li>Xactimate code matching</li>
-          <li>Priority support</li>
-        </ul>
-        <a href="https://claimleak.com" target="_blank" class="pricing-cta pricing-cta-primary">Start Free Trial</a>
-      </div>
+<!-- Tavern Buddy -->
+<table width="100%" border="1" cellpadding="10" cellspacing="0" bordercolor="#FF9900" bgcolor="#001122">
+<tr>
+<td>
+<font face="Comic Sans MS, Arial" size="3" color="#FF9900"><b>&#9733; Tavern Buddy</b></font>
+&nbsp;&nbsp;<font face="Arial" size="1" color="#00FF00"><b>[ACTIVE]</b></font>
+<br>
+<font face="Courier New" size="2" color="#00CCFF"><a href="https://tavernbuddy.com" target="_blank">http://www.tavernbuddy.com</a></font>
+<br><br>
+<font face="Arial" size="2" color="#CCCCCC">
+AI-powered analytics and reporting platform for bars and restaurants. Integrates with Square POS to deliver automated weekly performance reports and an intelligent business assistant for operators.
+</font>
+<br><br>
+<font face="Courier New" size="1" color="#666699">Tags: Hospitality Tech | AI / ML | SaaS</font>
+</td>
+</tr>
+</table>
 
-      <div class="pricing-card">
-        <div class="pricing-name">Expert</div>
-        <div class="pricing-price">
-          <span class="pricing-amount">$499</span>
-          <span class="pricing-period">/month</span>
-        </div>
-        <div class="pricing-desc">For supplement writing services and enterprise adjusting firms.</div>
-        <ul class="pricing-features">
-          <li>Unlimited claims</li>
-          <li>All file formats</li>
-          <li>Advanced code intelligence</li>
-          <li>Enhanced scope detection</li>
-          <li>Batch processing</li>
-          <li>Dedicated support</li>
-        </ul>
-        <a href="https://claimleak.com" target="_blank" class="pricing-cta pricing-cta-outline">Contact Sales</a>
-      </div>
-    </div>
+<br>
 
-    <p class="pricing-note">All plans include a free trial with 2 claims. No credit card required to start. Billed by 98 Holdings LLC.</p>
-  </section>
+<!-- ClaimLeak -->
+<table width="100%" border="1" cellpadding="10" cellspacing="0" bordercolor="#00CCFF" bgcolor="#001122">
+<tr>
+<td>
+<font face="Comic Sans MS, Arial" size="3" color="#00CCFF"><b>&#9733; ClaimLeak</b></font>
+&nbsp;&nbsp;<font face="Arial" size="1" color="#00FF00"><b>[ACTIVE]</b></font>
+<br>
+<font face="Courier New" size="2" color="#00CCFF"><a href="https://claimleak.com" target="_blank">http://www.claimleak.com</a></font>
+<br><br>
+<font face="Arial" size="2" color="#CCCCCC">
+Automated insurance supplement generator. Analyzes insurance and contractor documents to identify missing scope, pricing gaps, and generates professional supplement request letters with building code citations.
+</font>
+<br><br>
+<font face="Courier New" size="1" color="#666699">Tags: InsurTech | Claims Automation | SaaS</font>
+</td>
+</tr>
+</table>
 
-  <section id="approach">
-    <div class="section-label">Approach</div>
-    <h2 class="section-title">How We Operate</h2>
-    <p class="section-desc">We're operators first. Every company in our portfolio benefits from shared infrastructure, technical expertise, and a long-term mindset.</p>
+<br>
 
-    <div class="approach-grid">
-      <div class="approach-card">
-        <div class="approach-num">01</div>
-        <h3>Identify Overlooked Verticals</h3>
-        <p>We target industries where software adoption is still early and incumbents are underdelivering. Fragmented markets with clear consolidation opportunities.</p>
-      </div>
-      <div class="approach-card">
-        <div class="approach-num">02</div>
-        <h3>Build or Acquire</h3>
-        <p>Whether we're building from scratch or acquiring an existing business, we move fast with conviction. Our in-house engineering team can ship product in weeks, not months.</p>
-      </div>
-      <div class="approach-card">
-        <div class="approach-num">03</div>
-        <h3>Shared Infrastructure</h3>
-        <p>Portfolio companies benefit from shared services across engineering, AI/ML, go-to-market, and back-office operations. This drives efficiency and accelerates growth.</p>
-      </div>
-      <div class="approach-card">
-        <div class="approach-num">04</div>
-        <h3>Compound Over Time</h3>
-        <p>We hold for the long term. No flip timelines, no financial engineering. Just relentless focus on building products that customers love and businesses that endure.</p>
-      </div>
-    </div>
-  </section>
+<!-- Project Nexus -->
+<table width="100%" border="1" cellpadding="10" cellspacing="0" bordercolor="#9966FF" bgcolor="#001122">
+<tr>
+<td>
+<font face="Comic Sans MS, Arial" size="3" color="#9966FF"><b>&#9733; Project Nexus</b></font>
+&nbsp;&nbsp;<font face="Arial" size="1" color="#9966FF"><b>[STEALTH]</b></font>
+<br>
+<font face="Courier New" size="2" color="#666699"><i>Coming Soon...</i></font>
+<br><br>
+<font face="Arial" size="2" color="#CCCCCC">
+Next-generation compliance and workflow automation for regulated industries. Currently in private development with select design partners.
+</font>
+<br><br>
+<font face="Courier New" size="1" color="#666699">Tags: RegTech | Automation | Enterprise</font>
+</td>
+</tr>
+</table>
 
-  <section id="sectors">
-    <div class="section-label">Focus Areas</div>
-    <h2 class="section-title">Sectors We Invest In</h2>
-    <p class="section-desc">We go deep in verticals where domain expertise creates durable competitive advantages.</p>
+<br>
 
-    <div class="sectors">
-      <div class="sector">
-        <div class="sector-icon">&#9962;</div>
-        <h3>Hospitality</h3>
-        <p>POS analytics, operations, inventory, and workforce management</p>
-      </div>
-      <div class="sector">
-        <div class="sector-icon">&#9881;</div>
-        <h3>Insurance</h3>
-        <p>Claims processing, underwriting automation, and distribution</p>
-      </div>
-      <div class="sector">
-        <div class="sector-icon">&#9878;</div>
-        <h3>Compliance</h3>
-        <p>Regulatory workflow, audit automation, and risk management</p>
-      </div>
-      <div class="sector">
-        <div class="sector-icon">&#9729;</div>
-        <h3>AI Infrastructure</h3>
-        <p>Applied AI, data pipelines, and intelligent automation</p>
-      </div>
-      <div class="sector">
-        <div class="sector-icon">&#9733;</div>
-        <h3>SMB Software</h3>
-        <p>Vertical tools built for underserved small and mid-market businesses</p>
-      </div>
-    </div>
-  </section>
+<!-- Active Acquisitions -->
+<table width="100%" border="1" cellpadding="10" cellspacing="0" bordercolor="#FFCC00" bgcolor="#001122">
+<tr>
+<td>
+<font face="Comic Sans MS, Arial" size="3" color="#FFCC00"><b>&#9733; Active Acquisitions</b></font>
+&nbsp;&nbsp;<font face="Arial" size="1" color="#FFCC00"><b>[PIPELINE]</b></font>
+<br>
+<font face="Courier New" size="2" color="#666699"><i>Evaluating Opportunities</i></font>
+<br><br>
+<font face="Arial" size="2" color="#CCCCCC">
+We're actively seeking vertical SaaS companies with $500K-$5M ARR, strong retention, and operational leverage. If you're a founder considering an exit, let's talk.
+</font>
+<br><br>
+<font face="Courier New" size="1" color="#666699">Tags: B2B SaaS | $500K-$5M ARR | Profitable</font>
+</td>
+</tr>
+</table>
 
-  <section class="cta-section">
-    <h2>Let's Build Together</h2>
-    <p>Whether you're a founder exploring an exit, an operator looking for a partner, or a builder who wants to join the team &mdash; we'd love to hear from you.</p>
-    <div class="hero-actions">
-      <a href="mailto:info@98holdings.com" class="btn btn-primary">Get in Touch</a>
-    </div>
-  </section>
+</td>
+</tr>
+</table>
 
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-left">
-        <div class="footer-copy">&copy; 2026 98 Holdings LLC. All rights reserved.</div>
-        <div class="footer-address">533 E Girard Ave, Philadelphia, PA 19125 &nbsp;|&nbsp; <a href="tel:+14842417232">(484) 241-7232</a> &nbsp;|&nbsp; <a href="mailto:info@98holdings.com">info@98holdings.com</a></div>
-      </div>
-      <div class="footer-links">
-        <a href="mailto:info@98holdings.com">Contact</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#">Privacy</a>
-      </div>
-    </div>
-  </footer>
+<br>
+
+<!-- ====== CLAIMLEAK FEATURED SECTION ====== -->
+<a name="claimleak"></a>
+<table width="780" border="3" cellpadding="15" cellspacing="0" bordercolor="#00CCFF">
+<tr>
+<td bgcolor="#001133">
+<center>
+<font face="Courier New" size="1" color="#00CCFF">
+========================================<br>
+</font>
+<font face="Comic Sans MS, Arial" size="5" color="#00CCFF"><b>ClaimLeak</b></font>
+<br>
+<font face="Arial" size="3" color="#FFFF00"><b>Automated Insurance Supplement Generator</b></font>
+<br>
+<font face="Courier New" size="1" color="#00CCFF">
+========================================
+</font>
+<br><br>
+<font face="Arial" size="2" color="#CCCCCC">
+Upload your estimates and get a professional supplement request letter in under 2 minutes.<br>
+ClaimLeak analyzes insurance and contractor documents to identify missing scope and recover underpaid claims.
+</font>
+<br><br>
+<table border="1" cellpadding="4" cellspacing="0" bordercolor="#00CCFF">
+<tr><td bgcolor="#00CCFF" align="center"><a href="https://claimleak.com" target="_blank"><font face="Arial" size="2" color="#000000"><b>&gt;&gt; START FREE TRIAL &lt;&lt;</b></font></a></td></tr>
+</table>
+</center>
+
+<br>
+
+<!-- How It Works -->
+<center>
+<font face="Comic Sans MS, Arial" size="3" color="#FFFF00"><b>-- How It Works --</b></font>
+</center>
+<br>
+
+<table width="100%" border="1" cellpadding="8" cellspacing="0" bordercolor="#333399" bgcolor="#000033">
+<tr bgcolor="#000066">
+<td align="center" width="25%">
+<font face="Courier New" size="4" color="#00CCFF"><b>[1]</b></font><br>
+<font face="Arial" size="2" color="#FFFFFF"><b>Upload Estimates</b></font><br>
+<font face="Arial" size="1" color="#999999">Drop in your carrier estimate and contractor bid. PDF, XLSX, CSV.</font>
+</td>
+<td align="center" width="5%"><font face="Arial" color="#333399" size="3"><b>==&gt;</b></font></td>
+<td align="center" width="25%">
+<font face="Courier New" size="4" color="#00CCFF"><b>[2]</b></font><br>
+<font face="Arial" size="2" color="#FFFFFF"><b>Smart Matching</b></font><br>
+<font face="Arial" size="1" color="#999999">Reads Xactimate codes and contractor terminology to match line items.</font>
+</td>
+<td align="center" width="5%"><font face="Arial" color="#333399" size="3"><b>==&gt;</b></font></td>
+<td align="center" width="25%">
+<font face="Courier New" size="4" color="#00CCFF"><b>[3]</b></font><br>
+<font face="Arial" size="2" color="#FFFFFF"><b>Gap Detection</b></font><br>
+<font face="Arial" size="1" color="#999999">Identifies missing scope, pricing gaps, and common omissions.</font>
+</td>
+<td align="center" width="5%"><font face="Arial" color="#333399" size="3"><b>==&gt;</b></font></td>
+<td align="center" width="25%">
+<font face="Courier New" size="4" color="#00CCFF"><b>[4]</b></font><br>
+<font face="Arial" size="2" color="#FFFFFF"><b>Generate Letter</b></font><br>
+<font face="Arial" size="1" color="#999999">Professional supplement letter with IRC building code citations.</font>
+</td>
+</tr>
+</table>
+
+<br>
+
+<!-- Features -->
+<center>
+<font face="Comic Sans MS, Arial" size="3" color="#FFFF00"><b>-- Features --</b></font>
+</center>
+<br>
+
+<table width="100%" border="0" cellpadding="0" cellspacing="4">
+<tr>
+<td width="50%">
+<table width="100%" border="1" cellpadding="6" cellspacing="0" bordercolor="#333399" bgcolor="#000033">
+<tr><td><font face="Arial" size="2" color="#00FF00"><b>&#9889; 2-Minute Turnaround</b></font><br><font face="Arial" size="1" color="#999999">Upload to finished supplement letter in under two minutes.</font></td></tr>
+<tr><td><font face="Arial" size="2" color="#00FF00"><b>&#128270; Xactimate Integration</b></font><br><font face="Arial" size="1" color="#999999">Natively reads Xactimate exports and maps codes to contractor items.</font></td></tr>
+<tr><td><font face="Arial" size="2" color="#00FF00"><b>&#128220; Building Code Citations</b></font><br><font face="Arial" size="1" color="#999999">Auto-generates IRC code references for every identified gap.</font></td></tr>
+</table>
+</td>
+<td width="50%">
+<table width="100%" border="1" cellpadding="6" cellspacing="0" bordercolor="#333399" bgcolor="#000033">
+<tr><td><font face="Arial" size="2" color="#00FF00"><b>&#128202; Scope Detection</b></font><br><font face="Arial" size="1" color="#999999">Catches omissions: tear-off, disposal, drip edge, mold remediation.</font></td></tr>
+<tr><td><font face="Arial" size="2" color="#00FF00"><b>&#128196; Multi-Format Support</b></font><br><font face="Arial" size="1" color="#999999">Accepts PDF, XLSX, CSV, and plain-text contractor bids.</font></td></tr>
+<tr><td><font face="Arial" size="2" color="#00FF00"><b>&#128274; Fraud Detection</b></font><br><font face="Arial" size="1" color="#999999">Flags inconsistencies and suspicious patterns across documents.</font></td></tr>
+</table>
+</td>
+</tr>
+</table>
+
+<br>
+
+<!-- ====== PRICING ====== -->
+<a name="pricing"></a>
+<center>
+<font face="Comic Sans MS, Arial" size="3" color="#FFFF00"><b>-- Pricing Plans --</b></font>
+<br>
+<font face="Arial" size="2" color="#999999"><i>Start with a FREE trial - 2 claims, no credit card required!</i></font>
+</center>
+<br>
+
+<table width="100%" border="0" cellpadding="4" cellspacing="4">
+<tr valign="top">
+
+<!-- Starter -->
+<td width="33%">
+<table width="100%" border="2" cellpadding="10" cellspacing="0" bordercolor="#333399" bgcolor="#000033">
+<tr><td bgcolor="#000066" align="center"><font face="Arial" size="3" color="#FFFFFF"><b>Starter</b></font></td></tr>
+<tr><td align="center">
+<font face="Courier New" size="6" color="#00FF00"><b>$99</b></font><font face="Arial" size="2" color="#999999">/mo</font>
+<br><br>
+<font face="Arial" size="1" color="#999999">For independent adjusters and small contractors.</font>
+<br>
+<hr color="#333399" size="1">
+<font face="Arial" size="2" color="#CCCCCC">
+&#10003; 10 claims per month<br>
+&#10003; PDF &amp; CSV uploads<br>
+&#10003; Supplement letter generation<br>
+&#10003; IRC building code citations<br>
+&#10003; Email support<br>
+</font>
+<br>
+<table border="1" cellpadding="4" cellspacing="0" bordercolor="#333399"><tr><td bgcolor="#333399" align="center"><a href="https://claimleak.com" target="_blank"><font face="Arial" size="2" color="#FFFFFF"><b>Get Started</b></font></a></td></tr></table>
+</td></tr>
+</table>
+</td>
+
+<!-- Pro -->
+<td width="34%">
+<table width="100%" border="3" cellpadding="10" cellspacing="0" bordercolor="#00CCFF" bgcolor="#000033">
+<tr><td bgcolor="#003366" align="center">
+<font face="Arial" size="1" color="#FFFF00"><b>*** MOST POPULAR ***</b></font><br>
+<font face="Arial" size="3" color="#FFFFFF"><b>Pro</b></font>
+</td></tr>
+<tr><td align="center">
+<font face="Courier New" size="6" color="#00FF00"><b>$299</b></font><font face="Arial" size="2" color="#999999">/mo</font>
+<br><br>
+<font face="Arial" size="1" color="#999999">For growing teams and high-volume adjusters.</font>
+<br>
+<hr color="#00CCFF" size="1">
+<font face="Arial" size="2" color="#CCCCCC">
+&#10003; Unlimited claims<br>
+&#10003; All formats (PDF, XLSX, CSV)<br>
+&#10003; Supplement letter generation<br>
+&#10003; IRC building code citations<br>
+&#10003; Xactimate code matching<br>
+&#10003; Priority support<br>
+</font>
+<br>
+<table border="1" cellpadding="4" cellspacing="0" bordercolor="#00CCFF"><tr><td bgcolor="#00CCFF" align="center"><a href="https://claimleak.com" target="_blank"><font face="Arial" size="2" color="#000000"><b>&gt;&gt; FREE TRIAL &lt;&lt;</b></font></a></td></tr></table>
+</td></tr>
+</table>
+</td>
+
+<!-- Expert -->
+<td width="33%">
+<table width="100%" border="2" cellpadding="10" cellspacing="0" bordercolor="#333399" bgcolor="#000033">
+<tr><td bgcolor="#000066" align="center"><font face="Arial" size="3" color="#FFFFFF"><b>Expert</b></font></td></tr>
+<tr><td align="center">
+<font face="Courier New" size="6" color="#00FF00"><b>$499</b></font><font face="Arial" size="2" color="#999999">/mo</font>
+<br><br>
+<font face="Arial" size="1" color="#999999">For supplement writing services and enterprise firms.</font>
+<br>
+<hr color="#333399" size="1">
+<font face="Arial" size="2" color="#CCCCCC">
+&#10003; Unlimited claims<br>
+&#10003; All file formats<br>
+&#10003; Advanced code intelligence<br>
+&#10003; Enhanced scope detection<br>
+&#10003; Batch processing<br>
+&#10003; Dedicated support<br>
+</font>
+<br>
+<table border="1" cellpadding="4" cellspacing="0" bordercolor="#333399"><tr><td bgcolor="#333399" align="center"><a href="https://claimleak.com" target="_blank"><font face="Arial" size="2" color="#FFFFFF"><b>Contact Sales</b></font></a></td></tr></table>
+</td></tr>
+</table>
+</td>
+
+</tr>
+</table>
+
+<br>
+<center>
+<font face="Arial" size="1" color="#666699">All plans include a free trial with 2 claims. No credit card required. Billed by 98 Holdings LLC.</font>
+</center>
+
+</td>
+</tr>
+</table>
+
+<br>
+
+<!-- ====== APPROACH ====== -->
+<a name="approach"></a>
+<table width="780" border="2" cellpadding="15" cellspacing="0" bordercolor="#3333CC">
+<tr>
+<td bgcolor="#000044">
+<center>
+<font face="Comic Sans MS, Arial" size="4" color="#FFFF00"><b>~*~ How We Operate ~*~</b></font>
+<br>
+<font face="Arial" size="2" color="#999999"><i>We're operators first.</i></font>
+</center>
+<br>
+
+<table width="100%" border="1" cellpadding="8" cellspacing="0" bordercolor="#333399" bgcolor="#000033">
+<tr bgcolor="#000066">
+<td width="5%"><font face="Courier New" size="2" color="#FFFF00"><b>01.</b></font></td>
+<td><font face="Arial" size="2" color="#FFFFFF"><b>Identify Overlooked Verticals</b></font><br><font face="Arial" size="2" color="#999999">We target industries where software adoption is still early and incumbents are underdelivering.</font></td>
+</tr>
+<tr bgcolor="#000055">
+<td><font face="Courier New" size="2" color="#FFFF00"><b>02.</b></font></td>
+<td><font face="Arial" size="2" color="#FFFFFF"><b>Build or Acquire</b></font><br><font face="Arial" size="2" color="#999999">Whether building from scratch or acquiring, we move fast. Our team ships product in weeks, not months.</font></td>
+</tr>
+<tr bgcolor="#000066">
+<td><font face="Courier New" size="2" color="#FFFF00"><b>03.</b></font></td>
+<td><font face="Arial" size="2" color="#FFFFFF"><b>Shared Infrastructure</b></font><br><font face="Arial" size="2" color="#999999">Portfolio companies benefit from shared engineering, AI/ML, go-to-market, and back-office services.</font></td>
+</tr>
+<tr bgcolor="#000055">
+<td><font face="Courier New" size="2" color="#FFFF00"><b>04.</b></font></td>
+<td><font face="Arial" size="2" color="#FFFFFF"><b>Compound Over Time</b></font><br><font face="Arial" size="2" color="#999999">We hold for the long term. No flip timelines. Just relentless focus on products customers love.</font></td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+
+<br>
+
+<!-- ====== SECTORS ====== -->
+<table width="780" border="2" cellpadding="15" cellspacing="0" bordercolor="#3333CC">
+<tr>
+<td bgcolor="#000044">
+<center>
+<font face="Comic Sans MS, Arial" size="4" color="#00FFFF"><b>~*~ Sectors We Invest In ~*~</b></font>
+</center>
+<br>
+
+<table width="100%" border="1" cellpadding="8" cellspacing="2" bordercolor="#333399">
+<tr>
+<td bgcolor="#000033" align="center" width="20%"><font size="4">&#9962;</font><br><font face="Arial" size="2" color="#FFFFFF"><b>Hospitality</b></font><br><font face="Arial" size="1" color="#999999">POS analytics, ops, inventory</font></td>
+<td bgcolor="#000033" align="center" width="20%"><font size="4">&#9881;</font><br><font face="Arial" size="2" color="#FFFFFF"><b>Insurance</b></font><br><font face="Arial" size="1" color="#999999">Claims, underwriting, distrib.</font></td>
+<td bgcolor="#000033" align="center" width="20%"><font size="4">&#9878;</font><br><font face="Arial" size="2" color="#FFFFFF"><b>Compliance</b></font><br><font face="Arial" size="1" color="#999999">Regulatory, audit, risk mgmt</font></td>
+<td bgcolor="#000033" align="center" width="20%"><font size="4">&#9729;</font><br><font face="Arial" size="2" color="#FFFFFF"><b>AI Infra</b></font><br><font face="Arial" size="1" color="#999999">Applied AI, data pipelines</font></td>
+<td bgcolor="#000033" align="center" width="20%"><font size="4">&#9733;</font><br><font face="Arial" size="2" color="#FFFFFF"><b>SMB Software</b></font><br><font face="Arial" size="1" color="#999999">Vertical tools for SMBs</font></td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+
+<br>
+
+<!-- ====== CTA ====== -->
+<table width="780" border="2" cellpadding="20" cellspacing="0" bordercolor="#FFFF00">
+<tr>
+<td bgcolor="#000066" align="center">
+<font face="Comic Sans MS, Arial" size="4" color="#FFFF00"><b>Let's Build Together!</b></font>
+<br><br>
+<font face="Arial" size="2" color="#CCCCCC">
+Whether you're a founder exploring an exit, an operator looking for a partner,<br>
+or a builder who wants to join the team -- we'd love to hear from you.
+</font>
+<br><br>
+<table border="2" cellpadding="8" cellspacing="0" bordercolor="#FFFF00">
+<tr><td bgcolor="#FFFF00" align="center">
+<a href="mailto:info@98holdings.com"><font face="Arial" size="3" color="#000000"><b>&gt;&gt;&gt; EMAIL US &lt;&lt;&lt;</b></font></a>
+</td></tr>
+</table>
+</td>
+</tr>
+</table>
+
+<br>
+
+<!-- ====== FOOTER ====== -->
+<a name="contact"></a>
+<table width="780" border="1" cellpadding="10" cellspacing="0" bordercolor="#333399">
+<tr>
+<td bgcolor="#000044" align="center">
+<font face="Courier New" size="1" color="#666699">
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-<br>
+</font>
+<font face="Arial" size="2" color="#CCCCCC"><b>98 Holdings LLC</b></font>
+<br>
+<font face="Arial" size="1" color="#999999">
+533 E Girard Ave, Philadelphia, PA 19125<br>
+Phone: <a href="tel:+14842417232">(484) 241-7232</a> | Email: <a href="mailto:info@98holdings.com">info@98holdings.com</a>
+</font>
+<br><br>
+<font face="Arial" size="1" color="#666699">
+<a href="#portfolio">Portfolio</a> |
+<a href="#claimleak">ClaimLeak</a> |
+<a href="mailto:info@98holdings.com">Contact</a> |
+Privacy
+</font>
+<br><br>
+<font face="Courier New" size="1" color="#666699">
+&copy; 2026 98 Holdings LLC. All rights reserved.<br>
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-<br>
+</font>
+<br>
+<font face="Courier New" size="1" color="#333366">
+Best viewed in Netscape Navigator 4.0 or Internet Explorer 5.0<br>
+Resolution: 800x600 | 256 Colors
+</font>
+<br><br>
+<font face="Courier New" size="1" color="#333366">
+You are visitor #
+</font>
+<font face="Courier New" size="2" color="#00FF00"><b>004,721</b></font>
+<br><br>
+<font face="Courier New" size="1" color="#333366">
+<a href="mailto:info@98holdings.com">&#9993; Sign Our Guestbook!</a>
+</font>
+</td>
+</tr>
+</table>
+
+<br><br>
+
+</center>
 
 </body>
 </html>
